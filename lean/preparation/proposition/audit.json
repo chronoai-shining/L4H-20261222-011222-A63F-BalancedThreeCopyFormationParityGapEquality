@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Sector weights are equal, so normalized equality also yields equality of the weighted contributions. No conditioning on a null event occurs.",
+      "clause": "parityequality",
+      "conclusion": "Subtracting the unrestricted cost from the Gaussian cost in each sector compares exactly the two normalized gaps.",
+      "definitions": "The projector selects equality or inequality of local occupation parities. The rank-eight sectors are normalized by the factor one eighth before taking ensemble infima.",
+      "dependencies": "A local unused Majorana exchanges parities and commutes with the correlation bilinears. It preserves the Schmidt spectrum and Gaussian branch condition. Spectator occupations can be measured and reattached locally.",
+      "hypotheses": "Each normalized branch has the required support. The determinant sum in the respective two occupation blocks enforces the extra Gaussian condition.",
+      "nonvacuity": "The commuting signs have eight joint eigenlines in either parity. The binomial product weights furnish normalized decompositions.",
+      "quantifiers": "Both parities are compared at each of the three specified interior parameters.",
+      "scope_and_credit": "The equal split is reported in the S5 sample sentence. Equality of each separate roof across parities suffices for the proposed difference equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cdbcee9f540d9e5ea1df0877bf7771377fd114459665d75ebeb6178c3bc9b7e2",
+  "repository": "lean4human/L4H-20261222-011222-A63F-BalancedThreeCopyFormationParityGapEquality",
+  "reviewer_operation": "site-review-F-E5hkQNjxawQdNS0urRQW2Zo8wiQ67fD09otxhRuqg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The projector selects equality or inequality of local occupation parities. The rank-eight sectors are normalized by the factor one eighth before taking ensemble infima. Each normalized branch has the required support. The determinant sum in the respective two occupation blocks enforces the extra Gaussian condition. Subtracting the unrestricted cost from the Gaussian cost in each sector compares exactly the two normalized gaps. A local unused Majorana exchanges parities and commutes with the correlation bilinears. It preserves the Schmidt spectrum and Gaussian branch condition. Spectator occupations can be measured and reattached locally.",
+  "source_digest": "2b4171571f81f4d5d0911e13a93e4740d711e6f4afbca1fa2a1c1f5fbdd38cb1",
+  "target_id": "proposition"
+}
