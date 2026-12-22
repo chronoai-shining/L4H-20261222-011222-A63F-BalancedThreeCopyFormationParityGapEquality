@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-011222-A63F-BalancedThreeCopyFormationParityGapEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8603bb954367a9cb2356c61bc65054694a3cf5fbe4669a9ba1c9a283683b965f",
+      "source": {
+        "revision": "05084511fc90a94b43ced26c39886c3e4caf540d",
+        "path": "README.md",
+        "sha256": "2b4171571f81f4d5d0911e13a93e4740d711e6f4afbca1fa2a1c1f5fbdd38cb1",
+        "authors": [
+          "Gerardo Adesso"
+        ],
+        "locator": "Supplement section S5, printed page S6, three-copy sentence, equal contributions from total parity sectors",
+        "prior_credit": "Gerardo Adesso reported the gap split. A separate local Majorana argument relates the normalized sectors and preserves the entropy and Gaussian branch condition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each $s\\in\\{2/5,3/5,4/5\\}$, the normalized even and odd total-parity sectors of the three-copy state have equal Gaussian-minus-physical formation gaps.",
+          "title": "Equality of the formation gaps in the two total parity sectors",
+          "value": "The source reports equal contributions of the two sectors to the numerical advantage. The target asks for equality of their normalized gaps."
+        },
+        "zh": {
+          "statement": "对每个 $s\\in\\{2/5,3/5,4/5\\}$，三份拷贝态归一化的总偶、总奇扇区中，高斯形成纠缠减去物理形成纠缠所得的差距相等。",
+          "title": "两个总奇偶扇区的形成纠缠差距相等",
+          "value": "原文数值结果显示两个总奇偶扇区对差距的贡献相等。本目标核验归一化扇区的差距相等。"
+        }
+      }
+    }
+  }
 }
