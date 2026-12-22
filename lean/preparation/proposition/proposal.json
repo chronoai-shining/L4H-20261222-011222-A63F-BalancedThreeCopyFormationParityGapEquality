@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "equally split between the two parity sectors",
+      "id": "parityequality",
+      "lean_fragment": "formationParityGapAgrees (2 / 5)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05084511fc90a94b43ced26c39886c3e4caf540d",
+  "reading": {
+    "en": {
+      "contribution": "State the physical and Gaussian sector costs in the finite model and compare the differences. The local Majorana calculation gives a way to prove the stated comparison.",
+      "credit": "Gerardo Adesso reported the gap split. A separate local Majorana argument relates the normalized sectors and preserves the entropy and Gaussian branch condition.",
+      "motivation": "The source reports equal contributions of the two sectors to the numerical advantage. The target asks for equality of their normalized gaps.",
+      "statement": "For each $s\\in\\{2/5,3/5,4/5\\}$, the normalized even and odd total-parity sectors of the three-copy state have equal Gaussian-minus-physical formation gaps.",
+      "title": "Equality of the formation gaps in the two total parity sectors"
+    },
+    "zh": {
+      "contribution": "在有限模型中分别定义物理和高斯扇区代价，再比较它们的差。局部马约拉纳变换给出证明途径。",
+      "credit": "差距在扇区间均分的报告来自 Gerardo Adesso。另行核对的局部马约拉纳推导连接两个归一化扇区，并保持熵和高斯分支条件。",
+      "motivation": "原文数值结果显示两个总奇偶扇区对差距的贡献相等。本目标核验归一化扇区的差距相等。",
+      "statement": "对每个 $s\\in\\{2/5,3/5,4/5\\}$，三份拷贝态归一化的总偶、总奇扇区中，高斯形成纠缠减去物理形成纠缠所得的差距相等。",
+      "title": "两个总奇偶扇区的形成纠缠差距相等"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-011222-A63F-BalancedThreeCopyFormationParityGapEquality",
+  "review_scope": {
+    "boundary_cases": "The three sample full states are full rank. Each active sector has rank eight. Each sector has probability one half before conditioning, and each normalized sector has trace one.",
+    "correspondence": {
+      "conclusion": "For each $s\\in\\{2/5,3/5,4/5\\}$, the normalized even and odd total-parity sectors of the three-copy state have equal Gaussian-minus-physical formation gaps.",
+      "correspondence": "A local unused Alice Majorana fixes the four-active-mode state by conjugation and flips total parity. Thus the sector weights are each one half. It preserves the marginal spectrum and maps pure Gaussian states bijectively to pure Gaussian states. This transports each normalized-sector admissible ensemble in both directions at the same cost. The separate roof equalities are an independent stronger consequence. The proposed target is the equality of the differences supported by the source wording.",
+      "definitions": "Explicit Jordan-Wigner matrices for the active cut and separate even and odd normalized sector states. Pure coefficient matrices use their actual parity support and their corresponding determinant equations.",
+      "hypotheses": "Use the fermionic product $\\rho_m(s)=\\tau_s^{\\otimes m}$, where $\\tau_s=(I-is\\gamma_2\\gamma_3)/4$ and $0\\le s\\le1$. Group Alice's modes before Bob's modes with the signs forced by the canonical anticommutation relations. The physical roof $E_F$ minimizes the average base-two von Neumann entropy of Alice's marginal over pure branches of definite total parity. The Gaussian roof $G_F$ also requires all branches to be pure fermionic Gaussian states.",
+      "reviewer": "site-review-F-E5hkQNjxawQdNS0urRQW2Zo8wiQ67fD09otxhRuqg",
+      "scope": "The selected three-copy argument on the physical bipartite cut, with the cited smaller-copy prerequisite.",
+      "source_statement": "The numerical non-Gaussian advantage is shared equally between the two total-parity sectors."
+    },
+    "dependencies": "The fixed Adesso and Salek editions give the CAR and parity conventions. The Lean file imports Mathlib.",
+    "domains": "Complex finite amplitudes and real ensemble weights. Natural finite ensemble sizes.",
+    "nonvacuity": "Joint sign eigenvectors have the required fixed parity and span each sector. The local map acts between two disjoint supports.",
+    "preparer": "site-publication-05084511fc90a94b43ced26c39886c3e4caf540d",
+    "reviewer": "site-review-F-E5hkQNjxawQdNS0urRQW2Zo8wiQ67fD09otxhRuqg",
+    "source_sha256": "2b4171571f81f4d5d0911e13a93e4740d711e6f4afbca1fa2a1c1f5fbdd38cb1",
+    "target_digest": "8603bb954367a9cb2356c61bc65054694a3cf5fbe4669a9ba1c9a283683b965f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gerardo Adesso"
+    ],
+    "locator": "Supplement section S5, printed page S6, three-copy sentence, equal contributions from total parity sectors",
+    "path": "README.md",
+    "prior_credit": "Gerardo Adesso reported the gap split. A separate local Majorana argument relates the normalized sectors and preserves the entropy and Gaussian branch condition.",
+    "revision": "05084511fc90a94b43ced26c39886c3e4caf540d",
+    "sha256": "2b4171571f81f4d5d0911e13a93e4740d711e6f4afbca1fa2a1c1f5fbdd38cb1"
+  },
+  "source_digest": "2b4171571f81f4d5d0911e13a93e4740d711e6f4afbca1fa2a1c1f5fbdd38cb1",
+  "sources": {
+    "README.md": {
+      "sha256": "2b4171571f81f4d5d0911e13a93e4740d711e6f4afbca1fa2a1c1f5fbdd38cb1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic\n\nopen scoped BigOperators\n\nabbrev ActiveModes := Fin 2 × Fin 2\nabbrev ActiveCut := ActiveModes × ActiveModes\nabbrev SectorBranch := Matrix ActiveModes ActiveModes ℂ\n\ndef pauliX : Matrix (Fin 2) (Fin 2) ℂ :=\n  fun i j => if i = j then 0 else 1\n\ndef pauliY : Matrix (Fin 2) (Fin 2) ℂ :=\n  fun i j => if i = j then 0 else if i = 0 then -Complex.I else Complex.I\n\ndef pauliZ : Matrix (Fin 2) (Fin 2) ℂ :=\n  fun i j => if i = j then if i = 0 then 1 else -1 else 0\n\ndef activeTensor (A B : Matrix (Fin 2) (Fin 2) ℂ) : Matrix ActiveModes ActiveModes ℂ :=\n  fun i j => A i.1 j.1 * B i.2 j.2\n\ndef cutTensor (A B : Matrix ActiveModes ActiveModes ℂ) : Matrix ActiveCut ActiveCut ℂ :=\n  fun i j => A i.1 j.1 * B i.2 j.2\n\ndef activeQOne : Matrix ActiveCut ActiveCut ℂ :=\n  cutTensor (activeTensor (-pauliY) pauliZ) (activeTensor pauliX 1)\n\ndef activeQTwo : Matrix ActiveCut ActiveCut ℂ :=\n  cutTensor (activeTensor pauliX pauliZ) (activeTensor pauliY 1)\n\ndef activeQThree : Matrix ActiveCut ActiveCut ℂ :=\n  cutTensor (activeTensor 1 (-pauliY)) (activeTensor pauliZ pauliX)\n\ndef occupationParity (i : ActiveModes) : Bool :=\n  decide (i.1 = i.2)\n\ndef activeProjector (even : Bool) : Matrix ActiveCut ActiveCut ℂ :=\n  fun i j => if i = j ∧ (occupationParity i.1 == occupationParity i.2) = even then 1 else 0\n\nnoncomputable def activeSectorState (s : ℝ) (even : Bool) : Matrix ActiveCut ActiveCut ℂ :=\n  (1 / 8 : ℂ) •\n    (activeProjector even * (1 + (s : ℂ) • activeQOne) *\n      (1 + (s : ℂ) • activeQTwo) * (1 + (s : ℂ) • activeQThree))\n\ndef branchParity (even : Bool) (z : SectorBranch) : Prop :=\n  ∀ a b, (occupationParity a == occupationParity b) ≠ even → z a b = 0\n\ndef occupationIndex (even : Bool) (i : Fin 2) : ActiveModes :=\n  (i, if even then i else if i = 0 then 1 else 0)\n\ndef branchBlock (z : SectorBranch) (a b : Bool) : Matrix (Fin 2) (Fin 2) ℂ :=\n  fun i j => z (occupationIndex a i) (occupationIndex b j)\n\ndef branchGaussian (even : Bool) (z : SectorBranch) : Prop :=\n  (branchBlock z true even).det + (branchBlock z false (!even)).det = 0\n\nnoncomputable def branchCost (z : SectorBranch) : ℝ :=\n  let eigenvalue := (Matrix.isHermitian_mul_conjTranspose_self z).eigenvalues\n  ∑ a, -(eigenvalue a * Real.log (eigenvalue a)) / Real.log 2\n\ndef activeEnsembleCosts (s : ℝ) (even gaussian : Bool) : Set ℝ :=\n  { x | ∃ (n : ℕ) (weight : Fin n → ℝ) (z : Fin n → SectorBranch),\n    (∀ j, 0 ≤ weight j) ∧\n    (∑ j, weight j) = 1 ∧\n    (∀ j, (∑ a, ∑ b, Complex.normSq (z j a b)) = 1) ∧\n    (∀ j, branchParity even (z j)) ∧\n    (gaussian = true → ∀ j, branchGaussian even (z j)) ∧\n    (∀ a b : ActiveCut,\n      (∑ j, (weight j : ℂ) * z j a.1 a.2 * star (z j b.1 b.2)) =\n        activeSectorState s even a b) ∧\n    x = ∑ j, weight j * branchCost (z j) }\n\nnoncomputable def activeFormation (s : ℝ) (even gaussian : Bool) : ℝ :=\n  sInf (activeEnsembleCosts s even gaussian)\n\ndef formationParityGapAgrees (s : ℝ) : Prop :=\n  activeFormation s true true - activeFormation s true false =\n    activeFormation s false true - activeFormation s false false\n\ndef wishpool_target_prop : Prop :=\n  formationParityGapAgrees (2 / 5) ∧ formationParityGapAgrees (3 / 5) ∧\n    formationParityGapAgrees (4 / 5)\n",
+    "state": "preparing",
+    "target_digest": "8603bb954367a9cb2356c61bc65054694a3cf5fbe4669a9ba1c9a283683b965f"
+  },
+  "target_id": "proposition"
+}
